@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>虚拟主播字幕</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            overflow: hidden;
+            font-family: "SimHei", sans-serif; /* 黑体 */
+        }
+
+        #subtitle-container {
+            position: fixed;
+            bottom: 5%;
+            width: 100%;
+            text-align: center;
+            pointer-events: none; /* 不影响鼠标事件 */
+        }
+
+        .subtitle {
+            display: inline-block;
+            margin: 2px 0;
+            font-size: 40px; /* 可根据需要调节 */
+            color: #D2B48C; /* 浅棕色字体 */
+            text-shadow:
+                2px 2px 2px rgba(0,0,0,0.3), /* 模拟轻微阴影 */
+                -2px -2px 2px rgba(0,0,0,0.3);
+            line-height: 1.2;
+            white-space: pre-wrap; /* 保持换行 */
+        }
+    </style>
+</head>
+<body>
+    <div id="subtitle-container"></div>
+
+    <script>
+        const ws = new WebSocket("ws://localhost:8081/ws");
+
+        ws.onopen = () => {
+            console.log("WebSocket 已连接");
+        };
+
+        ws.onmessage = (event) => {
+            const msg = event.data;
+            displaySubtitle(msg);
+        };
+
+        function displaySubtitle(text) {
+            const container = document.getElementById("subtitle-container");
+
+            // 创建新的字幕元素
+            const subtitle = document.createElement("div");
+            subtitle.className = "subtitle";
+            subtitle.textContent = text;
+
+            // 添加到容器
+            container.appendChild(subtitle);
+
+            // 保持最新字幕在底部，旧字幕上移
+            if (container.children.length > 5) {
+                container.removeChild(container.firstChild);
+            }
+        }
+    </script>
+</body>
+</html>

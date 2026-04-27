@@ -1,0 +1,10 @@
+aiohttp
+bilibili-api-python
+openai
+torch
+torchvision
+torchaudio
+soundfile
+sounddevice
+numpy
+jinja2
